@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Know Your Worth</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700;900&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box;}
+  :root{
+    --black:#0a0a0a;--dark:#111;--card:#1c1c1c;
+    --gold:#f5c518;--white:#f0f0f0;--gray:#aaa;
+  }
+  html{scroll-behavior:smooth;}
+  body{background:var(--black);color:var(--white);font-family:'Inter',sans-serif;overflow-x:hidden;}
+
+  /* NAV */
+  nav{position:fixed;top:0;width:100%;z-index:999;background:rgba(10,10,10,0.95);backdrop-filter:blur(12px);border-bottom:1px solid #222;}
+  .nav-inner{display:flex;justify-content:space-between;align-items:center;height:60px;padding:0 6%;}
+  .logo{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:var(--gold);letter-spacing:3px;cursor:pointer;user-select:none;}
+  .nav-links{display:flex;gap:2rem;list-style:none;}
+  .nav-links li a{color:#ccc;text-decoration:none;font-size:.8rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:color .2s;background:none;border:none;}
+  .nav-links li a:hover,.nav-links li a.active-link{color:var(--gold);}
+  .nav-cta{background:var(--gold);color:var(--black);padding:.45rem 1.2rem;border-radius:4px;font-weight:800;font-size:.78rem;letter-spacing:1px;text-transform:uppercase;cursor:pointer;border:none;transition:opacity .2s;}
+  .nav-cta:hover{opacity:.85;}
+
+  /* PAGE SYSTEM */
+  .page{display:none;min-height:calc(100vh - 60px);padding-top:60px;}
+  .page.active{display:block;}
+
+  /* ── HOME ── */
+  .hero{min-height:calc(100vh - 60px);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:3rem 6%;background:radial-gradient(ellipse at 50% 30%,rgba(245,197,24,.07) 0%,transparent 65%);}
+  .hero-tag{font-size:.7rem;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;border:1px solid rgba(245,197,24,.3);padding:.3rem 1rem;border-radius:99px;display:inline-block;}
+  .hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(4.5rem,13vw,11rem);line-height:.92;margin-bottom:1.5rem;}
+  .hero h1 span{color:var(--gold);}
+  .hero p{font-size:1rem;color:var(--gray);max-width:440px;line-height:1.75;margin-bottom:2.5rem;}
+  .hero-btns{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;}
+  .btn-gold{background:var(--gold);color:var(--black);padding:.85rem 2.2rem;border:none;border-radius:5px;font-weight:800;font-size:.85rem;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:transform .15s,opacity .15s;}
+  .btn-gold:hover{transform:translateY(-2px);opacity:.9;}
+  .btn-ghost{background:transparent;color:var(--white);padding:.85rem 2.2rem;border:1.5px solid #444;border-radius:5px;font-weight:700;font-size:.85rem;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:border-color .2s,color .2s;}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold);}
+
+  .marquee-wrap{overflow:hidden;border-top:1px solid #1f1f1f;border-bottom:1px solid #1f1f1f;background:#0e0e0e;padding:.55rem 0;}
+  .marquee-track{display:flex;gap:2.5rem;animation:marquee 20s linear infinite;width:max-content;}
+  .marquee-track span{font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:3px;color:var(--gold);opacity:.55;}
+  @keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+  .featured{padding:5rem 6%;}
+  .sec-label{font-size:.68rem;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;}
+  .sec-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,5vw,3.2rem);margin-bottom:2.5rem;}
+  .feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;}
+  .feat-card{background:var(--card);border-radius:10px;overflow:hidden;cursor:pointer;transition:transform .2s,box-shadow .2s;border:1px solid #252525;}
+  .feat-card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(245,197,24,.12);}
+  .feat-img{width:100%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:5rem;}
+  .feat-info{padding:1.2rem;}
+  .badge{display:inline-block;background:var(--gold);color:var(--black);font-size:.58rem;font-weight:800;padding:.2rem .55rem;border-radius:3px;letter-spacing:1px;margin-bottom:.5rem;}
+  .feat-name{font-weight:700;font-size:.92rem;margin-bottom:.3rem;}
+  .feat-price{color:var(--gold);font-weight:800;font-size:1rem;}
+
+  /* ── SHOP ── */
+  #shop{background:var(--dark);}
+  .shop-inner{padding:5rem 6%;}
+  .filter-bar{display:flex;gap:.7rem;flex-wrap:wrap;margin-bottom:2.5rem;}
+  .f-btn{background:transparent;border:1px solid #2e2e2e;color:var(--gray);padding:.4rem 1.1rem;border-radius:99px;font-size:.75rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:all .2s;}
+  .f-btn.on,.f-btn:hover{background:var(--gold);color:var(--black);border-color:var(--gold);}
+  .shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1.5rem;}
+  .p-card{background:var(--card);border-radius:10px;overflow:hidden;cursor:pointer;transition:transform .2s,box-shadow .2s;border:1px solid #222;position:relative;}
+  .p-card:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(0,0,0,.55);}
+  .p-img{width:100%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:3.8rem;}
+  .new-pill{position:absolute;top:.7rem;left:.7rem;background:var(--gold);color:var(--black);font-size:.58rem;font-weight:800;padding:.2rem .55rem;border-radius:3px;letter-spacing:1px;}
+  .p-info{padding:1rem;}
+  .p-name{font-weight:700;font-size:.88rem;margin-bottom:.2rem;}
+  .p-cat{color:var(--gray);font-size:.7rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:.6rem;}
+  .p-row{display:flex;justify-content:space-between;align-items:center;}
+  .p-price{color:var(--gold);font-weight:800;font-size:.95rem;}
+  .cart-btn{background:var(--gold);color:var(--black);border:none;padding:.35rem .85rem;border-radius:4px;font-weight:800;font-size:.72rem;cursor:pointer;letter-spacing:.5px;transition:opacity .2s;}
+  .cart-btn:hover{opacity:.8;}
+
+  /* MODAL */
+  .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:2000;align-items:center;justify-content:center;padding:1rem;}
+  .modal-overlay.open{display:flex;}
+  .modal{background:#161616;border:1px solid #2a2a2a;border-radius:12px;max-width:460px;width:100%;padding:2.5rem;position:relative;}
+  .modal-close{position:absolute;top:1rem;right:1.2rem;background:none;border:none;color:var(--gray);font-size:1.4rem;cursor:pointer;line-height:1;}
+  .modal-close:hover{color:var(--white);}
+  .modal-emoji{font-size:4rem;margin-bottom:1rem;display:block;}
+  .modal-name{font-family:'Bebas Neue',sans-serif;font-size:2rem;margin-bottom:.3rem;}
+  .modal-price{color:var(--gold);font-weight:800;font-size:1.2rem;margin-bottom:1rem;}
+  .modal-desc{color:var(--gray);font-size:.88rem;line-height:1.7;margin-bottom:1.5rem;}
+  .size-label{font-size:.72rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gray);margin-bottom:.6rem;}
+  .sizes{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.5rem;}
+  .sz{background:#222;border:1px solid #333;color:var(--white);padding:.35rem .75rem;border-radius:4px;font-size:.78rem;font-weight:700;cursor:pointer;transition:all .2s;}
+  .sz.picked,.sz:hover{background:var(--gold);color:var(--black);border-color:var(--gold);}
+  .modal-add{width:100%;background:var(--gold);color:var(--black);border:none;padding:.9rem;border-radius:6px;font-weight:800;font-size:.9rem;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:opacity .2s;}
+  .modal-add:hover{opacity:.88;}
+
+  /* CART SIDEBAR */
+  .cart-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:3000;}
+  .cart-overlay.open{display:block;}
+  .cart-sidebar{position:fixed;top:0;right:-420px;width:380px;max-width:100vw;height:100vh;background:#141414;border-left:1px solid #222;z-index:3001;transition:right .3s;display:flex;flex-direction:column;}
+  .cart-sidebar.open{right:0;}
+  .cart-head{display:flex;justify-content:space-between;align-items:center;padding:1.5rem;border-bottom:1px solid #222;}
+  .cart-head h3{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:1px;}
+  .cart-x{background:none;border:none;color:var(--gray);font-size:1.4rem;cursor:pointer;}
+  .cart-x:hover{color:var(--white);}
+  .cart-items{flex:1;overflow-y:auto;padding:1.2rem 1.5rem;}
+  .cart-empty{text-align:center;color:var(--gray);padding:3rem 0;font-size:.9rem;}
+  .cart-item{display:flex;gap:1rem;align-items:center;margin-bottom:1.2rem;padding-bottom:1.2rem;border-bottom:1px solid #1f1f1f;}
+  .ci-img{width:56px;height:56px;background:#222;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:1.8rem;flex-shrink:0;}
+  .ci-info{flex:1;}
+  .ci-name{font-weight:700;font-size:.85rem;margin-bottom:.2rem;}
+  .ci-size{color:var(--gray);font-size:.72rem;margin-bottom:.3rem;}
+  .ci-price{color:var(--gold);font-weight:800;font-size:.88rem;}
+  .ci-rm{background:none;border:none;color:#555;cursor:pointer;font-size:1rem;padding:.2rem;}
+  .ci-rm:hover{color:#e55;}
+  .cart-foot{padding:1.5rem;border-top:1px solid #222;}
+  .cart-total{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.2rem;}
+  .ct-label{font-size:.8rem;color:var(--gray);text-transform:uppercase;letter-spacing:1px;font-weight:700;}
+  .ct-val{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:var(--gold);}
+  .checkout-btn{width:100%;background:var(--gold);color:var(--black);border:none;padding:.9rem;border-radius:6px;font-weight:800;font-size:.9rem;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:opacity .2s;}
+  .checkout-btn:hover{opacity:.88;}
+
+  /* ── ABOUT ── */
+  #about{background:var(--black);}
+  .about-inner{padding:5rem 6%;}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;margin-bottom:4rem;}
+  .about-big{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,5.5vw,4.5rem);line-height:1.05;}
+  .about-big span{color:var(--gold);}
+  .about-text p{color:var(--gray);line-height:1.85;margin-bottom:1rem;font-size:.93rem;}
+  .founders{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-bottom:4rem;}
+  .fc{background:var(--card);border-radius:10px;padding:2rem 1.2rem;text-align:center;border:1px solid #252525;transition:transform .2s,box-shadow .2s;}
+  .fc:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(245,197,24,.1);}
+  .fa{width:62px;height:62px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--black);margin:0 auto 1rem;}
+  .fn{font-weight:700;margin-bottom:.25rem;font-size:.92rem;}
+  .fr{color:var(--gold);font-size:.7rem;text-transform:uppercase;letter-spacing:1.5px;}
+  .vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.2rem;}
+  .vc{border-left:3px solid var(--gold);padding:1.2rem 1.4rem;background:var(--card);border-radius:0 8px 8px 0;}
+  .vt{font-weight:800;margin-bottom:.4rem;font-size:.92rem;}
+  .vd{color:var(--gray);font-size:.8rem;line-height:1.65;}
+
+  /* ── CONTACT ── */
+  #contact{background:#0d0d0d;}
+  .contact-inner{padding:5rem 6%;max-width:680px;margin:0 auto;}
+  .contact-inner .sec-title{margin-bottom:.5rem;}
+  .contact-intro{color:var(--gray);margin-bottom:2.5rem;line-height:1.75;font-size:.92rem;}
+  .fg{margin-bottom:1.4rem;}
+  .fg label{display:block;font-size:.72rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:.55rem;}
+  .fg input,.fg textarea,.fg select{
+    width:100%;background:#1a1a1a;border:1.5px solid #2e2e2e;border-radius:7px;
+    color:var(--white);padding:.85rem 1.1rem;font-size:.9rem;font-family:'Inter',sans-serif;
+    outline:none;transition:border-color .2s;
+  }
+  .fg input::placeholder,.fg textarea::placeholder{color:#555;}
+  .fg input:focus,.fg textarea:focus,.fg select:focus{border-color:var(--gold);background:#1e1e1e;}
+  .fg select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23888' d='M6 8L1 3h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center;cursor:pointer;}
+  .fg select option{background:#1a1a1a;color:var(--white);}
+  .fg textarea{resize:vertical;min-height:130px;}
+  .send-btn{width:100%;background:var(--gold);color:var(--black);border:none;padding:1rem;border-radius:7px;font-weight:800;font-size:.9rem;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:opacity .2s,transform .15s;margin-top:.5rem;}
+  .send-btn:hover{opacity:.88;transform:translateY(-1px);}
+  .success-box{display:none;background:#141414;border:1.5px solid var(--gold);border-radius:10px;padding:2.5rem;text-align:center;margin-top:1.5rem;}
+  .success-box h3{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;color:var(--gold);margin-bottom:.4rem;}
+  .success-box p{color:var(--gray);font-size:.88rem;}
+  .contact-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-bottom:3rem;}
+  .cc{background:var(--card);border:1px solid #252525;border-radius:10px;padding:1.4rem;text-align:center;}
+  .cc-icon{font-size:1.8rem;margin-bottom:.6rem;}
+  .cc-label{font-size:.68rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:.3rem;}
+  .cc-val{font-size:.82rem;color:var(--gray);}
+
+  /* FOOTER */
+  footer{background:#080808;border-top:1px solid #181818;padding:2.5rem 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
+  .foot-logo{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--gold);letter-spacing:2px;}
+  .foot-copy{color:#555;font-size:.75rem;}
+  .foot-links{display:flex;gap:1.5rem;}
+  .foot-links button{color:#555;background:none;border:none;font-size:.75rem;cursor:pointer;transition:color .2s;}
+  .foot-links button:hover{color:var(--gold);}
+
+  /* TOAST */
+  .toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(80px);background:var(--gold);color:var(--black);padding:.7rem 1.8rem;border-radius:6px;font-weight:800;font-size:.82rem;letter-spacing:.5px;opacity:0;transition:all .3s;z-index:9999;white-space:nowrap;}
+  .toast.show{transform:translateX(-50%) translateY(0);opacity:1;}
+
+  /* CHECKOUT MODAL */
+  .checkout-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:4000;align-items:center;justify-content:center;padding:1rem;}
+  .checkout-modal.open{display:flex;}
+  .co-box{background:#161616;border:1px solid #2a2a2a;border-radius:12px;max-width:420px;width:100%;padding:2.5rem;text-align:center;}
+  .co-box h3{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--gold);margin-bottom:.5rem;}
+  .co-box p{color:var(--gray);font-size:.88rem;line-height:1.7;margin-bottom:1.5rem;}
+  .co-close{background:var(--gold);color:var(--black);border:none;padding:.75rem 2rem;border-radius:6px;font-weight:800;cursor:pointer;font-size:.85rem;letter-spacing:1px;text-transform:uppercase;}
+
+  @media(max-width:680px){
+    .about-grid{grid-template-columns:1fr;}
+    .founders{grid-template-columns:1fr;}
+    .nav-links{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo" onclick="go('home')">KYW</div>
+    <ul class="nav-links">
+      <li><a onclick="go('home')" id="nl-home" class="active-link">Home</a></li>
+      <li><a onclick="go('shop')" id="nl-shop">Shop</a></li>
+      <li><a onclick="go('about')" id="nl-about">About</a></li>
+      <li><a onclick="go('contact')" id="nl-contact">Contact</a></li>
+    </ul>
+    <button class="nav-cta" onclick="openCart()">🛒 Cart (<span id="cartCount">0</span>)</button>
+  </div>
+</nav>
+
+<!-- HOME -->
+<div class="page active" id="home">
+  <div class="hero">
+    <div class="hero-tag">New Drop Available Now</div>
+    <h1>KNOW<br/><span>YOUR</span><br/>WORTH</h1>
+    <p>Streetwear built for those who refuse to settle. Wear your confidence. Own your story.</p>
+    <div class="hero-btns">
+      <button class="btn-gold" onclick="go('shop')">Shop The Drop</button>
+      <button class="btn-ghost" onclick="go('about')">Our Story</button>
+    </div>
+  </div>
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span>KNOW YOUR WORTH</span><span>•</span><span>NEW DROP</span><span>•</span>
+      <span>STREETWEAR</span><span>•</span><span>WEAR YOUR CONFIDENCE</span><span>•</span>
+      <span>OWN YOUR STORY</span><span>•</span><span>LIMITED DROPS</span><span>•</span>
+      <span>KNOW YOUR WORTH</span><span>•</span><span>NEW DROP</span><span>•</span>
+      <span>STREETWEAR</span><span>•</span><span>WEAR YOUR CONFIDENCE</span><span>•</span>
+      <span>OWN YOUR STORY</span><span>•</span><span>LIMITED DROPS</span><span>•</span>
+    </div>
+  </div>
+  <div class="featured">
+    <div class="sec-label">Featured Drops</div>
+    <div class="sec-title">This Season's Heat 🔥</div>
+    <div class="feat-grid">
+      <div class="feat-card" onclick="openModal(0)">
+        <div class="feat-img" style="background:#1a1a2e">🏆</div>
+        <div class="feat-info">
+          <div class="badge">BESTSELLER</div>
+          <div class="feat-name">Worth It Oversized Hoodie</div>
+          <div class="feat-price">$54.99</div>
+        </div>
+      </div>
+      <div class="feat-card" onclick="openModal(1)">
+        <div class="feat-img" style="background:#1a1500">⚡</div>
+        <div class="feat-info">
+          <div class="badge">NEW</div>
+          <div class="feat-name">KYW Gold Logo Tee</div>
+          <div class="feat-price">$34.99</div>
+        </div>
+      </div>
+      <div class="feat-card" onclick="openModal(2)">
+        <div class="feat-img" style="background:#0f1a0a">👑</div>
+        <div class="feat-info">
+          <div class="badge">LIMITED</div>
+          <div class="feat-name">Crown Graphic Tee</div>
+          <div class="feat-price">$39.99</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SHOP -->
+<div class="page" id="shop">
+  <div class="shop-inner">
+    <div class="sec-label">The Collection</div>
+    <div class="sec-title">Shop All Drops</div>
+    <div class="filter-bar">
+      <button class="f-btn on" onclick="filter(this,'all')">All</button>
+      <button class="f-btn" onclick="filter(this,'hoodies')">Hoodies</button>
+      <button class="f-btn" onclick="filter(this,'tees')">Tees</button>
+      <button class="f-btn" onclick="filter(this,'accessories')">Accessories</button>
+    </div>
+    <div class="shop-grid" id="shopGrid"></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="page" id="about">
+  <div class="about-inner">
+    <div class="about-grid">
+      <div>
+        <div class="sec-label">Our Story</div>
+        <div class="about-big">BUILT BY <span>YOUTH</span>,<br/>FOR THE BOLD.</div>
+      </div>
+      <div class="about-text">
+        <p>Know Your Worth started as a conversation between three 16-year-olds who were tired of seeing streetwear that didn't speak to them. We wanted clothes that meant something.</p>
+        <p>We design everything ourselves and print on demand through Printify, so every item is made fresh and shipped straight to you. No overstock, no waste — just quality drops.</p>
+        <p>This is more than a brand. It's a mindset. And we're just getting started. 🔥</p>
+        <div style="margin-top:1.5rem;display:flex;gap:1rem;flex-wrap:wrap;">
+          <button class="btn-gold" onclick="go('shop')">Shop Now</button>
+          <button class="btn-ghost" onclick="go('contact')">Get In Touch</button>
+        </div>
+      </div>
+    </div>
+    <div class="sec-label">The Founders</div>
+    <div class="sec-title" style="margin-bottom:1.5rem">Behind The Brand</div>
+    <div class="founders">
+      <div class="fc">
+        <div class="fa">A</div>
+        <div class="fn">Founder 1</div>
+        <div class="fr">Creative Director</div>
+      </div>
+      <div class="fc">
+        <div class="fa">B</div>
+        <div class="fn">Founder 2</div>
+        <div class="fr">Brand & Marketing</div>
+      </div>
+      <div class="fc">
+        <div class="fa">C</div>
+        <div class="fn">Founder 3</div>
+        <div class="fr">Operations & Web</div>
+      </div>
+    </div>
+    <div class="sec-label">What We Stand For</div>
+    <div class="sec-title" style="margin-bottom:1.5rem">Our Values</div>
+    <div class="vals">
+      <div class="vc"><div class="vt">Self-Worth</div><div class="vd">Every piece is a reminder to carry your head high and own who you are.</div></div>
+      <div class="vc"><div class="vt">Authenticity</div><div class="vd">Designed by real young people, for real young people. No corporate nonsense.</div></div>
+      <div class="vc"><div class="vt">Quality</div><div class="vd">Print-on-demand means every item is made fresh, just for you.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="page" id="contact">
+  <div class="contact-inner">
+    <div class="sec-label">Reach Out</div>
+    <div class="sec-title">Contact Us</div>
+    <p class="contact-intro">Got a question, collab idea, or just want to say hi? We're three teens running this — we actually read every message. 💛</p>
+    <div class="contact-cards">
+      <div class="cc"><div class="cc-icon">📧</div><div class="cc-label">Email</div><div class="cc-val">hello@knowyourworth.com</div></div>
+      <div class="cc"><div class="cc-icon">📱</div><div class="cc-label">Instagram</div><div class="cc-val">@knowyourworthkyw</div></div>
+      <div class="cc"><div class="cc-icon">⏱️</div><div class="cc-label">Response Time</div><div class="cc-val">Within 24–48 hours</div></div>
+    </div>
+    <div class="fg">
+      <label>Your Name</label>
+      <input type="text" id="cName" placeholder="e.g. Jordan Lee"/>
+    </div>
+    <div class="fg">
+      <label>Email Address</label>
+      <input type="email" id="cEmail" placeholder="you@email.com"/>
+    </div>
+    <div class="fg">
+      <label>Subject</label>
+      <select id="cSubject">
+        <option value="">Select a topic...</option>
+        <option>Order Enquiry</option>
+        <option>Collaboration</option>
+        <option>General Question</option>
+        <option>Feedback</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div class="fg">
+      <label>Message</label>
+      <textarea id="cMsg" placeholder="Type your message here..."></textarea>
+    </div>
+    <button class="send-btn" onclick="submitForm()">Send Message 🚀</button>
+    <div class="success-box" id="successBox">
+      <div style="font-size:2.5rem;margin-bottom:.5rem">🔥</div>
+      <h3>Message Sent!</h3>
+      <p>Thanks for reaching out. We'll get back to you within 24–48 hours. In the meantime, follow us on Instagram!</p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="foot-logo">Know Your Worth</div>
+  <div class="foot-copy">© 2026 Know Your Worth. All rights reserved.</div>
+  <div class="foot-links">
+    <button onclick="go('home')">Home</button>
+    <button onclick="go('shop')">Shop</button>
+    <button onclick="go('about')">About</button>
+    <button onclick="go('contact')">Contact</button>
+  </div>
+</footer>
+
+<!-- PRODUCT MODAL -->
+<div class="modal-overlay" id="prodModal" onclick="closeModal(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeProdModal()">✕</button>
+    <span class="modal-emoji" id="mEmoji"></span>
+    <div class="modal-name" id="mName"></div>
+    <div class="modal-price" id="mPrice"></div>
+    <div class="modal-desc" id="mDesc"></div>
+    <div class="size-label">Select Size</div>
+    <div class="sizes" id="mSizes"></div>
+    <button class="modal-add" onclick="addFromModal()">Add to Cart</button>
+  </div>
+</div>
+
+<!-- CART SIDEBAR -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-head">
+    <h3>Your Cart 🛒</h3>
+    <button class="cart-x" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-foot">
+    <div class="cart-total">
+      <div class="ct-label">Total</div>
+      <div class="ct-val" id="cartTotal">$0.00</div>
+    </div>
+    <button class="checkout-btn" onclick="checkout()">Checkout →</button>
+  </div>
+</div>
+
+<!-- CHECKOUT CONFIRM MODAL -->
+<div class="checkout-modal" id="checkoutModal">
+  <div class="co-box">
+    <div style="font-size:3rem;margin-bottom:.5rem">🎉</div>
+    <h3>Order Placed!</h3>
+    <p>In the real store this would connect to Printify, which prints and ships your order directly to your customer. For now, consider this a success! 🔥</p>
+    <button class="co-close" onclick="closeCheckout()">Awesome, thanks!</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+const products = [
+  {name:"Worth It Oversized Hoodie",cat:"hoodies",price:54.99,emoji:"🏆",bg:"#1a1a2e",isNew:false,desc:"Our most popular drop. Heavyweight oversized hoodie with the KYW logo embroidered on the chest. Premium quality, built to last."},
+  {name:"KYW Gold Logo Tee",cat:"tees",price:34.99,emoji:"⚡",bg:"#1a1500",isNew:true,desc:"Sleek and bold — the classic KYW gold logo tee. 100% premium cotton, unisex fit. A wardrobe staple."},
+  {name:"Crown Graphic Tee",cat:"tees",price:39.99,emoji:"👑",bg:"#0f1a0a",isNew:false,desc:"You wear the crown. Bold graphic print on the back, KYW logo on the front. Limited run."},
+  {name:"Hustle Zip Hoodie",cat:"hoodies",price:64.99,emoji:"🔥",bg:"#1a0a0a",isNew:true,desc:"Full-zip hoodie with KYW branding down the sleeve. Heavy fleece interior, perfect for the cold."},
+  {name:"KYW Snapback Cap",cat:"accessories",price:29.99,emoji:"🧢",bg:"#0a0a1a",isNew:false,desc:"Structured snapback with embroidered KYW logo. One size fits most. Black with gold stitching."},
+  {name:"No Limits Tee",cat:"tees",price:34.99,emoji:"💪",bg:"#1a1a1a",isNew:true,desc:"\"No Limits\" print across the back. Relaxed fit, heavyweight cotton. Wears well with anything."},
+  {name:"Drip Pullover Hoodie",cat:"hoodies",price:59.99,emoji:"✨",bg:"#141400",isNew:false,desc:"Minimal KYW drip logo on the chest. Clean, classic hoodie in washed black. A go-to every season."},
+  {name:"KYW Tote Bag",cat:"accessories",price:24.99,emoji:"🛍️",bg:"#0a1a0a",isNew:true,desc:"Heavy-duty canvas tote bag with KYW gold logo print. Fits everything, goes everywhere."},
+];
+
+const sizes = {hoodies:["XS","S","M","L","XL","XXL"],tees:["XS","S","M","L","XL","XXL"],accessories:["One Size"]};
+let cart = [];
+let selectedSize = null;
+let currentProduct = null;
+
+// PAGE NAV
+function go(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav-links li a').forEach(a=>a.classList.remove('active-link'));
+  document.getElementById('nl-'+id)?.classList.add('active-link');
+  window.scrollTo(0,0);
+}
+
+// SHOP RENDER
+function renderShop(cat){
+  const g = document.getElementById('shopGrid');
+  const list = cat==='all'?products:products.filter(p=>p.cat===cat);
+  g.innerHTML = list.map((p,i)=>{
+    const idx = products.indexOf(p);
+    return `<div class="p-card" onclick="openModal(${idx})">
+      ${p.isNew?'<div class="new-pill">NEW</div>':''}
+      <div class="p-img" style="background:${p.bg}">${p.emoji}</div>
+      <div class="p-info">
+        <div class="p-name">${p.name}</div>
+        <div class="p-cat">${p.cat}</div>
+        <div class="p-row">
+          <div class="p-price">$${p.price.toFixed(2)}</div>
+          <button class="cart-btn" onclick="quickAdd(event,${idx})">Add to Cart</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function filter(btn,cat){
+  document.querySelectorAll('.f-btn').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  renderShop(cat);
+}
+
+// MODAL
+function openModal(idx){
+  currentProduct = products[idx];
+  selectedSize = null;
+  document.getElementById('mEmoji').textContent = currentProduct.emoji;
+  document.getElementById('mName').textContent = currentProduct.name;
+  document.getElementById('mPrice').textContent = '$'+currentProduct.price.toFixed(2);
+  document.getElementById('mDesc').textContent = currentProduct.desc;
+  const szList = sizes[currentProduct.cat]||['One Size'];
+  document.getElementById('mSizes').innerHTML = szList.map(s=>`<div class="sz" onclick="pickSize(this,'${s}')">${s}</div>`).join('');
+  document.getElementById('prodModal').classList.add('open');
+}
+function closeModal(e){if(e.target===document.getElementById('prodModal'))closeProdModal();}
+function closeProdModal(){document.getElementById('prodModal').classList.remove('open');}
+function pickSize(el,s){
+  document.querySelectorAll('.sz').forEach(x=>x.classList.remove('picked'));
+  el.classList.add('picked');
+  selectedSize = s;
+}
+function addFromModal(){
+  if(!selectedSize){showToast('Please select a size first!');return;}
+  addToCart(currentProduct,selectedSize);
+  closeProdModal();
+}
+
+function quickAdd(e,idx){
+  e.stopPropagation();
+  openModal(idx);
+}
+
+// CART
+function addToCart(prod,size){
+  cart.push({...prod,size,id:Date.now()});
+  updateCartUI();
+  showToast(`${prod.name} added to cart 🛒`);
+}
+function removeFromCart(id){
+  cart = cart.filter(i=>i.id!==id);
+  updateCartUI();
+}
+function updateCartUI(){
+  document.getElementById('cartCount').textContent=cart.length;
+  const total = cart.reduce((s,i)=>s+i.price,0);
+  document.getElementById('cartTotal').textContent='$'+total.toFixed(2);
+  const el = document.getElementById('cartItems');
+  if(cart.length===0){el.innerHTML='<div class="cart-empty">Your cart is empty.<br/>Go grab something! 🔥</div>';return;}
+  el.innerHTML=cart.map(i=>`<div class="cart-item">
+    <div class="ci-img">${i.emoji}</div>
+    <div class="ci-info">
+      <div class="ci-name">${i.name}</div>
+      <div class="ci-size">Size: ${i.size}</div>
+      <div class="ci-price">$${i.price.toFixed(2)}</div>
+    </div>
+    <button class="ci-rm" onclick="removeFromCart(${i.id})">🗑</button>
+  </div>`).join('');
+}
+function openCart(){document.getElementById('cartSidebar').classList.add('open');document.getElementById('cartOverlay').classList.add('open');}
+function closeCart(){document.getElementById('cartSidebar').classList.remove('open');document.getElementById('cartOverlay').classList.remove('open');}
+function checkout(){
+  if(cart.length===0){showToast('Your cart is empty!');return;}
+  cart=[];updateCartUI();closeCart();
+  document.getElementById('checkoutModal').classList.add('open');
+}
+function closeCheckout(){document.getElementById('checkoutModal').classList.remove('open');}
+
+// CONTACT
+function submitForm(){
+  const n=document.getElementById('cName').value.trim();
+  const e=document.getElementById('cEmail').value.trim();
+  const s=document.getElementById('cSubject').value;
+  const m=document.getElementById('cMsg').value.trim();
+  if(!n||!e||!s||!m){showToast('Please fill in all fields!');return;}
+  document.getElementById('successBox').style.display='block';
+  document.getElementById('cName').value='';
+  document.getElementById('cEmail').value='';
+  document.getElementById('cSubject').value='';
+  document.getElementById('cMsg').value='';
+}
+
+// TOAST
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+renderShop('all');
+</script>
+</body>
+</html>
